@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-3">Find Nth Left or Right Node</h3>
+
+<div class="card p-4 mb-4">
+  <form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Start Airport</label>
+        <input type="text" name="start" class="form-control" placeholder="e.g. A" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Direction</label>
+        <select name="direction" class="form-select" required>
+          <option value="left">Left</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nth Node</label>
+        <input type="number" name="n" class="form-control" placeholder="e.g. 1" required>
+      </div>
+    </div>
+    <button class="btn btn-primary mt-3">Find Node</button>
+  </form>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+{% if result %}
+<div class="alert alert-success">
+  <h5>✅ Result Found:</h5>
+  <p><strong>{{ result.airport_code }}</strong> ➜ <strong>{{ result.connected_to }}</strong> ({{ result.position }})  
+  — Duration: {{ result.duration }} mins</p>
+</div>
+{% elif result is not None %}
+<div class="alert alert-warning">No node found at that position.</div>
+{% endif %}
+{% endblock %}

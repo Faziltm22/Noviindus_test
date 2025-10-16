@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-3">Longest Duration Route</h3>
+
+<div class="card p-4">
+  {% if route %}
+    <h5 class="text-success">Longest Route Found</h5>
+    <p class="mb-1"><strong>From:</strong> {{ route.airport_code }}</p>
+    <p class="mb-1"><strong>To:</strong> {{ route.connected_to }}</p>
+    <p class="mb-1"><strong>Position:</strong> {{ route.position|title }}</p>
+    <p class="mb-1"><strong>Distance:</strong> {{ route.distance }} km</p>
+    <p><strong>Duration:</strong> {{ route.duration }} mins</p>
+  {% else %}
+    <div class="text-muted">No routes available.</div>
+  {% endif %}
+</div>
+{% endblock %}

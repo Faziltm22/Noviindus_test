@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-4">Dashboard</h3>
+
+<div class="row g-4">
+  <!-- Total Routes -->
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm border-0 p-4 bg-primary text-white">
+      <h6 class="mb-2">Total Routes</h6>
+      <h2 class="fw-bold">{{ total_routes }}</h2>
+    </div>
+  </div>
+
+  <!-- Shortest Route -->
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm border-0 p-4 bg-success text-white">
+      <h6 class="mb-2">Shortest Duration</h6>
+      {% if shortest_route %}
+        <p class="mb-1">{{ shortest_route.airport_code }} ➜ {{ shortest_route.connected_to }}</p>
+        <p class="fw-bold">{{ shortest_route.duration }} mins</p>
+      {% else %}
+        <p>N/A</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Longest Distance -->
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm border-0 p-4 bg-warning text-dark">
+      <h6 class="mb-2">Longest Distance</h6>
+      {% if longest_distance_route %}
+        <p class="mb-1">{{ longest_distance_route.airport_code }} ➜ {{ longest_distance_route.connected_to }}</p>
+        <p class="fw-bold">{{ longest_distance_route.distance }} km</p>
+      {% else %}
+        <p>N/A</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Most Common Airport -->
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm border-0 p-4 bg-info text-white">
+      <h6 class="mb-2">Most Common Airport</h6>
+      <h2 class="fw-bold">{{ common_airport|default:"N/A" }}</h2>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Stats -->
+<div class="row g-4 mt-2">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 p-4">
+      <h6 class="mb-3 fw-bold">Average Stats</h6>
+      <p class="mb-1">Average Duration: <strong>{{ avg_duration }} mins</strong></p>
+      <p class="mb-0">Average Distance: <strong>{{ avg_distance }} km</strong></p>
+      <hr>
+      <p class="mb-0">Total Duration: <strong>{{ total_duration }} mins</strong></p>
+      <p class="mb-0">Total Distance: <strong>{{ total_distance }} km</strong></p>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 p-4">
+      <h6 class="mb-3 fw-bold">Routes by Position</h6>
+      <ul class="list-group list-group-flush">
+        {% for stat in position_stats %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ stat.position|capfirst }}
+            <span class="badge bg-primary rounded-pill">{{ stat.count }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

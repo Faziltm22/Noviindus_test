@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3 class="fw-bold mb-3">Shortest Route Between Two Airports</h3>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert 
+                {% if message.tags == 'error' %}alert-danger{% else %}alert-{% endif %} 
+                alert-dismissible fade show" 
+         role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="card p-4 mb-4">
+  <form method="POST">
+    {% csrf_token %}
+    <div class="row g-3">
+      <div class="col-md-5">
+        <label class="form-label">Start Airport</label>
+        <input type="text" name="start" class="form-control" placeholder="e.g. A" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">End Airport</label>
+        <input type="text" name="end" class="form-control" placeholder="e.g. C" required>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100">Find</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% if result %}
+<div class="alert alert-info">
+  <h5>🧭 Shortest Route Found</h5>
+  <p><strong>{{ result.airport_code }}</strong> ➜ <strong>{{ result.connected_to }}</strong><br>
+  Distance: {{ result.distance }} km<br>
+  Duration: {{ result.duration }} mins</p>
+</div>
+
+{% elif result is not None %}
+<div class="alert alert-warning">No route found between these airports.</div>
+{% endif %}
+{% endblock %}
